@@ -8,9 +8,7 @@
 
 [![Build](https://github.com/macxado/FileBot-Remote/actions/workflows/build.yml/badge.svg)](https://github.com/macxado/FileBot-Remote/actions/workflows/build.yml) [![Release](https://img.shields.io/github/v/release/macxado/FileBot-Remote)](https://github.com/macxado/FileBot-Remote/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84) ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF)
 
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/macxado/FileBot-Remote"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="56"></a>
-&nbsp;
-<a href="https://github.com/macxado/FileBot-Remote/releases/latest"><img src="https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" height="56"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/macxado/FileBot-Remote"><img src="docs/badges/get-it-on-obtainium.png" alt="Get it on Obtainium" height="80"></a><a href="https://github.com/macxado/FileBot-Remote/releases/latest"><img src="docs/badges/get-it-on-github.png" alt="Get it on GitHub" height="80"></a>
 
 </div>
 

@@ -1,6 +1,6 @@
 # FileBot Remote
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84) ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF)
+[![Build](https://github.com/macxado/FileBot-Remote/actions/workflows/build.yml/badge.svg)](https://github.com/macxado/FileBot-Remote/actions/workflows/build.yml) [![Release](https://img.shields.io/github/v/release/macxado/FileBot-Remote)](https://github.com/macxado/FileBot-Remote/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84) ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF)
 
 **FileBot Remote** is an unofficial Android client for [FileBot Node](https://www.filebot.net/node.html). It lets you organize a self-hosted media library from your phone. You can browse the server's disks, identify movies and TV episodes with [TMDB](https://www.themoviedb.org/), preview how FileBot will rename them, and then move them into your Plex / Jellyfin / Emby / Kodi library, all without opening a desktop or a web UI.
 
@@ -14,6 +14,8 @@
 - **Dependencies:** Jetpack Compose (Material 3), AndroidX Activity, Kotlin coroutines, [Haze](https://github.com/chrisbanes/haze) (background blur). Networking uses the framework (`HttpURLConnection`, `org.json`, Android Keystore): no HTTP or image libraries
 - **Size:** ~2.2 MB APK (R8-minified), no trackers, no analytics, no ads
 - **Current version:** 2.3.1
+
+**Download:** get the latest signed APK from [Releases](https://github.com/macxado/FileBot-Remote/releases/latest). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -443,6 +445,11 @@ keyPassword=…
 ```
 
 Without it, `assembleRelease` produces an unsigned APK (`assembleDebug` is signed with the debug key).
+
+### Releases (GitHub Actions)
+
+- `.github/workflows/build.yml` runs the unit tests and builds a debug APK on every push and pull request.
+- `.github/workflows/release.yml` builds, tests and **signs** the release APK and publishes a GitHub Release (notes taken from `CHANGELOG.md`) when a `v*` tag is pushed, or by hand from the Actions tab. It needs four repository secrets: `KEYSTORE_BASE64` (`base64 -w0 release.jks`), `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. The keystore is written only for the build and deleted afterwards.
 
 To create a signing key:
 

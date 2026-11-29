@@ -25,6 +25,8 @@
     <string name="sort_by">Ordenar por</string>
     <string name="refresh">Actualizar</string>
     <string name="order_short">Orden</string>
+    <string name="github_link">Código fuente en GitHub</string>
+    <string name="github_sub">Versiones, cambios e incidencias</string>
     <string name="language">Idioma</string>
     <string name="view">Ver</string>
     <string name="tab_folders">Carpetas</string>

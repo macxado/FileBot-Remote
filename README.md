@@ -1,6 +1,18 @@
+<div align="center">
+
+<img src="docs/logo.png" alt="FileBot Remote logo" width="128" height="128">
+
 # FileBot Remote
 
+**Organize your self-hosted media library from your phone with FileBot Node.**
+
 [![Build](https://github.com/macxado/FileBot-Remote/actions/workflows/build.yml/badge.svg)](https://github.com/macxado/FileBot-Remote/actions/workflows/build.yml) [![Release](https://img.shields.io/github/v/release/macxado/FileBot-Remote)](https://github.com/macxado/FileBot-Remote/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84) ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7F52FF)
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/macxado/FileBot-Remote"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="56"></a>
+&nbsp;
+<a href="https://github.com/macxado/FileBot-Remote/releases/latest"><img src="https://img.shields.io/badge/Download-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" height="56"></a>
+
+</div>
 
 **FileBot Remote** is an unofficial Android client for [FileBot Node](https://www.filebot.net/node.html). It lets you organize a self-hosted media library from your phone. You can browse the server's disks, identify movies and TV episodes with [TMDB](https://www.themoviedb.org/), preview how FileBot will rename them, and then move them into your Plex / Jellyfin / Emby / Kodi library, all without opening a desktop or a web UI.
 
@@ -13,14 +25,23 @@
 - **Languages:** English and Spanish (follows the system language; per-app language supported on Android 13+)
 - **Dependencies:** Jetpack Compose (Material 3), AndroidX Activity, Kotlin coroutines, [Haze](https://github.com/chrisbanes/haze) (background blur). Networking uses the framework (`HttpURLConnection`, `org.json`, Android Keystore): no HTTP or image libraries
 - **Size:** ~2.2 MB APK (R8-minified), no trackers, no analytics, no ads
-- **Current version:** 2.3.1
+- **Current version:** 2.3.2
 
-**Download:** get the latest signed APK from [Releases](https://github.com/macxado/FileBot-Remote/releases/latest). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+**Download:** get the latest signed APK from [Releases](https://github.com/macxado/FileBot-Remote/releases/latest), or add the repository to [Obtainium](https://github.com/ImranR98/Obtainium) to receive updates automatically. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
+## Screenshots
+
+| Search | Rename | Review & move | Folders |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/01-search.jpg" width="200" alt="TMDB search"> | <img src="docs/screenshots/02-rename.jpg" width="200" alt="Rename: episodes"> | <img src="docs/screenshots/03-review.jpg" width="200" alt="Review and move"> | <img src="docs/screenshots/04-folders.jpg" width="200" alt="Folders"> |
+| **TV show or movie?** | **Activity** | **Settings** | **Appearance** |
+| <img src="docs/screenshots/05-type-picker.jpg" width="200" alt="Type picker"> | <img src="docs/screenshots/06-activity.jpg" width="200" alt="Activity detail"> | <img src="docs/screenshots/07-settings.jpg" width="200" alt="Settings"> | <img src="docs/screenshots/08-appearance.jpg" width="200" alt="Appearance"> |
+
 ## Table of contents
 
+1. [Screenshots](#screenshots)
 1. [What it does](#what-it-does)
 2. [Features in detail](#features-in-detail)
 3. [How it works](#how-it-works)
@@ -126,7 +147,7 @@ Entries can be **undone**: files go back to their original path and empty folder
 | **Appearance** | Theme (system / light / dark / AMOLED black), color (system Material You palette, including grayscale palettes, or a fixed color), **glass effect** |
 | **Backup** | Export / import the whole configuration as a JSON file (the password is never exported) |
 | **Advanced** | Engine (*built-in* or *own scripts*), scripts folder, temp folder, diagnostics, reset |
-| **About** | Version, disclaimer, TMDB attribution |
+| **About** | Version, disclaimer, TMDB attribution, link to this repository |
 
 The main Settings page is an inset grouped list with colored icons and a header showing the user and the server. Long help texts are behind an ⓘ *More info* toggle.
 

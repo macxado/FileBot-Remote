@@ -449,7 +449,7 @@ Without it, `assembleRelease` produces an unsigned APK (`assembleDebug` is signe
 ### Releases (GitHub Actions)
 
 - `.github/workflows/build.yml` runs the unit tests and builds a debug APK on every push and pull request.
-- `.github/workflows/release.yml` builds, tests and **signs** the release APK and publishes a GitHub Release (notes taken from `CHANGELOG.md`) when a `v*` tag is pushed, or by hand from the Actions tab. It needs four repository secrets: `KEYSTORE_BASE64` (`base64 -w0 release.jks`), `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. The keystore is written only for the build and deleted afterwards.
+- `.github/workflows/release.yml` builds, tests and **signs** the release APK and publishes a GitHub Release (notes taken from `CHANGELOG.md`) when a new `versionName` reaches `main` (tag `v<versionName>`, skipped if that release already exists), when a `v*` tag is pushed, or by hand from the Actions tab. It needs four repository secrets: `KEYSTORE_BASE64` (`base64 -w0 release.jks`), `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. The keystore is written only for the build and deleted afterwards.
 
 To create a signing key:
 

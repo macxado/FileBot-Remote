@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.2
+
+- **About**: new *Source code on GitHub* link to this repository (releases, changelog and issues).
+- README: logo, *Get it on Obtainium* badge, download button and screenshots.
+
+Install or update: download `FileBotRemote-2.3.2.apk` below, or add `https://github.com/macxado/FileBot-Remote` to [Obtainium](https://github.com/ImranR98/Obtainium) to get updates automatically.
+
 ## 2.3.1
 
 First public release.

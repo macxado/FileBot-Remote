@@ -25,6 +25,8 @@
     <string name="sort_by">Sort by</string>
     <string name="refresh">Refresh</string>
     <string name="order_short">Order</string>
+    <string name="github_link">Source code on GitHub</string>
+    <string name="github_sub">Releases, changelog and issues</string>
     <string name="language">Language</string>
     <string name="view">View</string>
     <string name="tab_folders">Folders</string>

@@ -111,6 +111,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+const val GITHUB_URL = "https://github.com/macxado/FileBot-Remote"
+
 fun appVersion(c: Context): String = try { c.packageManager.getPackageInfo(c.packageName, 0).versionName ?: "?" } catch (_: Exception) { "?" }
 
 /** Settings sub-page: scrollable column with the standard frame. */
@@ -704,6 +706,11 @@ class AboutRoute : Route() {
             Column(CardMod.fillMaxWidth().background(MaterialTheme.colorScheme.tertiaryContainer, RoundedCornerShape(24.dp)).padding(16.dp)) {
                 Text(stringResource(R.string.about_unofficial_title), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
                 Text(stringResource(R.string.about_unofficial), Modifier.padding(top = 6.dp), color = MaterialTheme.colorScheme.onTertiaryContainer)
+            }
+            Group {
+                GroupRow(R.drawable.ic_code, Color(0xFF4A525C), stringResource(R.string.github_link), stringResource(R.string.github_sub), last = true) {
+                    try { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(GITHUB_URL))) } catch (_: Exception) { }
+                }
             }
             AppCard(CardMod) {
                 Text(stringResource(R.string.about_requires))

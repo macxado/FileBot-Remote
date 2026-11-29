@@ -1,7 +1,10 @@
 name: Release
 
-# Push a tag like v2.3.1 (or run it by hand from the Actions tab) to build a signed APK
-# and publish it as a GitHub Release with the notes from CHANGELOG.md.
+# Builds a signed APK and publishes it as a GitHub Release (notes from CHANGELOG.md) when:
+#  - a version bump lands on main (versionName in app/build.gradle.kts, or CHANGELOG.md changes):
+#    the tag v<versionName> is created if that release does not exist yet;
+#  - a tag like v2.3.1 is pushed;
+#  - it is run by hand from the Actions tab.
 #
 # Repository secrets (Settings → Secrets and variables → Actions):
 #   KEYSTORE_BASE64    base64 of the release keystore (.jks)
@@ -11,6 +14,8 @@ name: Release
 
 on:
   push:
+    branches: [main]
+    paths: ['app/build.gradle.kts', 'CHANGELOG.md', '.github/workflows/release.yml']
     tags: ['v*']
   workflow_dispatch:
     inputs:
@@ -24,17 +29,31 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Version and tag
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "${{ github.event.inputs.tag }}" ]; then TAG="${{ github.event.inputs.tag }}"
+          elif [ "${{ github.ref_type }}" = "tag" ]; then TAG="${{ github.ref_name }}"
+          else TAG="v$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -1)"; fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            echo "Release $TAG already exists: nothing to do"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-java@v4
+        if: steps.v.outputs.skip != 'true'
         with:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
+        if: steps.v.outputs.skip != 'true'
 
       - name: Signing config from secrets
+        if: steps.v.outputs.skip != 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -52,23 +71,28 @@ jobs:
           } > keystore.properties
 
       - name: Tests and signed release APK
+        if: steps.v.outputs.skip != 'true'
         run: ./gradlew --no-daemon testReleaseUnitTest assembleRelease
 
       - name: Verify signature and name the APK
+        if: steps.v.outputs.skip != 'true'
         run: |
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           "$APKSIGNER" verify --print-certs app/build/outputs/apk/release/app-release.apk
           cp app/build/outputs/apk/release/app-release.apk "FileBotRemote-${TAG#v}.apk"
 
       - name: Release notes from CHANGELOG.md
+        if: steps.v.outputs.skip != 'true'
         run: |
           awk -v v="${TAG#v}" '$0 ~ "^## \\[?"v"\\]?" {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
           [ -s notes.md ] || echo "FileBot Remote ${TAG}" > notes.md
           cat notes.md
 
       - uses: softprops/action-gh-release@v2
+        if: steps.v.outputs.skip != 'true'
         with:
           tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
           name: FileBot Remote ${{ env.TAG }}
           body_path: notes.md
           files: FileBotRemote-*.apk

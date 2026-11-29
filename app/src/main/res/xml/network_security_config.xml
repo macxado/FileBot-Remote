@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cada usuario configura su propio servidor FileBot Node (normalmente HTTP en su LAN),
+     así que se permite HTTP. La app avisa de usar HTTPS o VPN fuera de casa. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -430,7 +430,11 @@ fun UndoDialog(entry: JSONObject, onDismiss: () -> Unit, onDone: () -> Unit) {
                             val o = a.optJSONObject(i) ?: continue
                             if (o.optBoolean("ok")) ok++ else errs.append(nameOf(o.optString("to"))).append(": ").append(Api.explain(o.optString("error"))).append('\n')
                         }
-                        if (ok > 0) { History.markReverted(entry.optLong("date")); entry.put("reverted", true) }
+                        if (ok > 0) {
+                            val parts = entry.optJSONArray("parts")
+                            if (parts != null) for (i in 0 until parts.length()) History.markReverted(parts.optLong(i)) else History.markReverted(entry.optLong("date"))
+                            entry.put("reverted", true)
+                        }
                         app.filesChanged()
                         asked = false
                         if (ok == p.length()) { haptics.confirm(); toast(ctx, ctx.getString(R.string.undo_done)); onDismiss(); onDone() }

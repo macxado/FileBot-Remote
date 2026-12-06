@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.3
+- Activity: moving several movies now logs one entry per movie (TV episodes of the same show stay together).
+- Undo after a batch move still reverts everything and marks each entry as undone.
+- Dialogs never grow taller than the screen: long content scrolls and the buttons are always visible.
+
 ## 2.3.2
 
 - **About**: new *Source code on GitHub* link to this repository (releases, changelog and issues).

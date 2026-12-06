@@ -159,6 +159,20 @@ class ScreenshotTest {
     @Test fun activity() { rule.setContent { Harness(ActivityRoute()) }; shot("2_activity") }
     @Test fun rename() { rule.setContent { Harness(RenameRoute()) }; shot("3_rename") }
     @Test fun settings() { rule.setContent { Harness(SettingsRoute()) }; shot("4_settings") }
+    @Test fun dialogLong() {
+        rule.setContent {
+            Harness(ActivityRoute())
+            val app = remember { AppState(readLook()) }
+            FileBotTheme(app.look) {
+                GlassDialog({}, "Clayface (2026), The Child (2026), In the Grey (2026), Mickey's Home Alone (2026), Mother Mary (2026)",
+                    buttons = listOf(DlgBtn("Undo") {}, DlgBtn("Close", 1) {}), art = "/p1.jpg") {
+                    DialogText("5 Dec 2026 · 20:18")
+                    repeat(8) { androidx.compose.material3.Text("✓ Movie $it (2026).mkv\n/HDD/Peliculas/Movie $it (2026) tmdb-1\nfrom /HDD/Jdownloader/movie $it.mkv", Modifier.padding(vertical = 8.dp)) }
+                }
+            }
+        }
+        shot("12_dialog_long")
+    }
     @Test fun dialog() {
         rule.setContent {
             Harness(ActivityRoute())

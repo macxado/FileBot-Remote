@@ -427,10 +427,30 @@ class ReviewRoute(inputs: List<String>, files: Set<String>, movie: Boolean? = nu
             }
             var cleaned: JSONArray? = null
             if (action != "test" && cleanOn && ok > 0) cleaned = cleanup()
-            val e = History.entry(action, titles, hist, ok, fail)
-            groups.firstOrNull { it.status == 2 && it.included && it.poster != null }?.let { History.art(e, it.poster, it.movie, it.backdrop) }
+            // one Activity entry per card: each movie on its own, a TV show with all its episodes
+            val histByFrom = (0 until hist.length()).mapNotNull { hist.optJSONObject(it) }.associateBy { it.optString("from") }
+            val base = System.currentTimeMillis()
+            val parts = mutableListOf<JSONObject>()
+            groups.filter { it.status == 2 && it.included }.forEach { g ->
+                val rs = sel.filter { r -> g.items.any { it === r } }
+                if (rs.isEmpty()) return@forEach
+                val arr = JSONArray().apply { rs.forEach { r -> histByFrom[r.from]?.let { put(it) } } }
+                val okG = rs.count { it.state == "ok" || it.state == "test" }
+                val title = (g.title ?: nameOf(g.input)) + (g.year?.let { " ($it)" } ?: "")
+                val pe = History.entry(action, listOf(title), arr, okG, rs.size - okG).put("date", base + parts.size)
+                History.art(pe, g.poster, g.movie, g.backdrop)
+                cleaned?.let { c ->
+                    val mine = JSONArray()
+                    val paths = g.paths().toSet()
+                    for (i in 0 until c.length()) c.optJSONObject(i)?.takeIf { it.optString("path") in paths }?.let { mine.put(it) }
+                    if (mine.length() > 0) pe.put("cleaned", mine)
+                }
+                parts += pe
+            }
+            parts.asReversed().forEach { History.add(it) } // first card ends up on top
+            // the Undo button of this screen reverts everything at once (and marks every part as undone)
+            val e = History.entry(action, titles, hist, ok, fail).put("parts", JSONArray(parts.map { it.optLong("date") }))
             if (cleaned != null) e.put("cleaned", cleaned)
-            History.add(e)
             if (action != "test") { lastEntry = e; done = true }
             if (action == "test") groups.forEach { it.expanded = true }
             applying = false

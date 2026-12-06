@@ -264,14 +264,18 @@ fun GlassDialog(
     Dialog(onDismissRequest = { if (dismissable) onDismiss() }, properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = dismissable, dismissOnBackPress = dismissable)) {
         BlurBehind()
         val cs = MaterialTheme.colorScheme
+        // never taller than the screen: the body scrolls, the buttons always stay visible
+        val maxH = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp.dp - 56.dp
         Surface(
-            Modifier.padding(horizontal = 22.dp).widthIn(max = 440.dp).fillMaxWidth(),
+            Modifier.padding(horizontal = 22.dp).widthIn(max = 440.dp).fillMaxWidth().heightIn(max = maxH),
             shape = RoundedCornerShape(34.dp), color = cs.surfaceContainerHigh.copy(alpha = 1f), tonalElevation = 0.dp,
             border = liquidEdge(0.7f),
         ) {
           Box {
             if (art != null || backdrop != null) BannerArt(backdrop, art, Modifier.matchParentSize())
             Column(Modifier.padding(top = 26.dp, start = 22.dp, end = 22.dp, bottom = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+              Column(Modifier.weight(1f, fill = false).then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier),
+                  horizontalAlignment = Alignment.CenterHorizontally) {
                 if (art != null) {
                     var zoom by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
                     Poster(art, artMovie, 104.dp, 156.dp, Modifier.shadowSoft(), onZoom = { zoom = it })
@@ -285,9 +289,9 @@ fun GlassDialog(
                 }
                 if (title != null) Text(title, Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
                 if (content != null) {
-                    Column(Modifier.fillMaxWidth().padding(top = if (title != null) 12.dp else 0.dp).heightIn(max = 520.dp)
-                        .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier), content = content)
+                    Column(Modifier.fillMaxWidth().padding(top = if (title != null) 12.dp else 0.dp), content = content)
                 }
+              }
                 if (buttons.isNotEmpty()) {
                     Gap(20)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
